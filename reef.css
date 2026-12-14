@@ -1,0 +1,54 @@
+body:has(#reef[open]) { overflow: hidden }
+#reef, #species {
+  width: min(960px, 96vw);
+  max-height: 92dvh;
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+#reef > div, #species > div { padding: clamp(14px, 3vw, 28px) }
+#reef .dialog-head { align-items: center; gap: 4px }
+#reef h2 { font-size: clamp(23px, 6vw, 32px) }
+#reef .icon-button { flex: none }
+#reefSearch { margin: 18px 0 12px; font-size: 16px; padding: 12px }
+#reefFilters, .reef-status { display: flex; gap: 6px; flex-wrap: wrap }
+#reefFilters button, #reefClear, .reef-back {
+  cursor: pointer;
+  background: var(--mint);
+  color: var(--green);
+  border: 0;
+  border-radius: 24px;
+  font: 600 14px system-ui;
+  padding: 10px 14px;
+}
+#reefFilters [aria-pressed=true] { background: var(--green); color: white }
+.reef-status { align-items: center; justify-content: space-between; min-height: 46px; font-size: 14px }
+#reefClear { background: none; text-decoration: underline }
+#reefGrid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,240px),1fr)); gap: 16px }
+.reef-card {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  padding: 0 0 14px;
+  cursor: pointer;
+}
+.reef-card:hover, .reef-card:focus-visible { border-color: var(--green); box-shadow: var(--shadow) }
+.reef-card img { width: 100%; aspect-ratio: 1.55; object-fit: cover }
+.reef-card strong, .reef-card span { display: block; margin: 4px 14px; overflow-wrap: anywhere }
+.reef-card strong { font: bold 21px Georgia,serif }
+#reef [lang=ru], #species [lang=ru] { color: var(--green); font-weight: 600 }
+#species { width: min(690px, 96vw); line-height: 1.5 }
+#species img { display: block; width: 100%; max-height: 43dvh; object-fit: contain; background: #082e33; border-radius: 14px; margin: 16px 0 }
+#species h2 { line-height: 1.1; overflow-wrap: anywhere }
+#species p { margin: 8px 0 14px }
+#species small, #species a { color: #506764 }
+@media(max-width: 550px) {
+  #reefGrid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px }
+  .reef-card strong, .reef-card span { font-size: 14px; margin: 4px 8px; hyphens: auto }
+  .reef-card strong { font-size: 17px }
+  .reef-card img { aspect-ratio: 1.2 }
+  #reefFilters button { padding: 10px; font-size: 13px }
+}
