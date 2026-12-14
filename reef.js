@@ -1,4 +1,4 @@
-import { animals } from './animals.js?v=26';
+import { animals } from './animals.js?v=27';
 
 const guide = document.querySelector('#reef');
 const detail = document.querySelector('#species');
@@ -13,7 +13,10 @@ function normalize(text) {
   return text.toLowerCase().replaceAll('ё', 'е').replaceAll('ß', 'ss')
     .replaceAll('ä', 'ae').replaceAll('ö', 'oe').replaceAll('ü', 'ue')
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
-    .replace(/\b(gestreift|gepunktet|gefleckt|blau|gelb|rot|gruen|schwarz|weiss|silbern|golden)e[nrms]?\b/g, '$1')
+    .replace(/fue?siliere?n?\b/g, 'fuesilier')
+    .replace(/\bnadelfoe?rmig/g, 'nadelfoermig')
+    .replace(/\bdue?nn/g, 'duenn')
+    .replace(/\b(lang|duenn|nadelfoermig|langgestreckt|gestreift|gepunktet|gefleckt|blau|gelb|rot|gruen|schwarz|weiss|silbern|golden)e[nrms]?\b/g, '$1')
     .replace(/makrelen\b/g, 'makrele')
     .replace(/полосат(ая|ые|ый|ую)/g, 'полосат');
 
@@ -36,9 +39,9 @@ function showAnimal(animal) {
 function render() {
   for (const button of filters.children) button.setAttribute('aria-pressed', button.textContent === group);
   const query = normalize(search.value);
-  const words = query.split(/\s+/);
+  const words = query.split(/\s+/).filter(word => !['und', 'der', 'die', 'das', 'ein', 'eine'].includes(word));
   const candidates = animals.filter(a => {
-    const description = normalize([a.name, a.russian, a.latin, a.habitat, a.behavior, a.tags].join(' '));
+    const description = normalize([a.name, a.russian, a.latin, a.group, a.habitat, a.behavior, a.tags].join(' '));
     return words.every(word => description.includes(word));
   });
   const matches = candidates.filter(a => group === all || group === a.group);
@@ -58,6 +61,9 @@ function render() {
       link.textContent = 'Auf Wikipedia weitersuchen ↗';
       help.append(link);
     }
+  } else if (matches.length > 1 && query.includes('nadel')) {
+    help.hidden = false;
+    help.textContent = 'Direkt unter der Oberfläche? Vergleiche die Hornhechte. Am Riff erkennst du den Flötenfisch am Schwanzfaden, die kleine Seenadel lebt dicht am Boden.';
   } else if (matches.length > 1 && query.includes('makrele')) {
     help.hidden = false;
     help.textContent = 'Vergleiche die Streifen auf den Fotos. Sie können quer oder längs verlaufen und unterschiedlich breit sein.';

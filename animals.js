@@ -219,5 +219,83 @@ export const animals = [
     "author": "Zoofoto!",
     "license": "by-sa/3.0",
     "file": "20081218_100609_Haus_des_Meeres.jpg"
+  },
+  {
+    "id": "suez",
+    "group": "Fische",
+    "name": "Suez-Füsilier",
+    "russian": "Суэцкий цезио",
+    "latin": "Caesio suevica",
+    "habitat": "Auch Rotmeer-Füsilier genannt. Mehrere schmale, dunkle Längsstreifen verlaufen über den bläulichen Rücken. Die Spitzen der gegabelten Schwanzflosse sind dunkel.",
+    "behavior": "Er zieht in dichten Schwärmen an der Riffkante entlang und schnappt nach Plankton, das die Strömung heranträgt.",
+    "tags": "rotmeerfüsilier suezfüsilier gestreift blau schwarmfisch красноморский фузилёр",
+    "author": "Diego Delso, delso.photo",
+    "license": "by-sa/4.0",
+    "file": "Fusilero_de_Suez_%28Caesio_suevica%29%2C_mar_Rojo%2C_Egipto%2C_2023-04-18%2C_DD_79.jpg"
+  },
+  {
+    "id": "blaugold",
+    "group": "Fische",
+    "name": "Blau-Gold-Füsilier",
+    "russian": "Сине-золотой цезио",
+    "latin": "Caesio caerulaurea",
+    "habitat": "Ein markanter goldgelber Längsstreifen zieht sich über die blaue Flanke bis zum Schwanz. Achte auch auf die dunklen Streifen in beiden Schwanzflossenlappen.",
+    "behavior": "Über dem Riff schwimmt er oft mit anderen Füsilierarten in einem Schwarm. Zur Nahrungssuche löst er sich kurz aus der Gruppe und pickt Plankton aus dem Wasser.",
+    "tags": "blaugoldfüsilier blaugold gelb gestreift schwarmfisch золотополосый фузилёр",
+    "author": "Philippe Bourjon",
+    "license": "by-sa/3.0",
+    "file": "Caesio_caerulaurea_R%C3%A9union.JPG"
+  },
+  {
+    "id": "hornhecht",
+    "group": "Fische",
+    "name": "Krokodil-Hornhecht",
+    "russian": "Крокодиловый сарган",
+    "latin": "Tylosurus crocodilus",
+    "habitat": "Silbrig mit grünblauem Rücken und zwei langen, spitzen Kiefern. Schau direkt unter die Wasseroberfläche, wo sich der schmale Körper oft spiegelt.",
+    "behavior": "Er gleitet dicht unter der Oberfläche und beschleunigt plötzlich, wenn er kleine Fische verfolgt. Bei Störungen kann er aus dem Wasser springen.",
+    "tags": "lang dünn nadelförmig nadelfisch nadelartig spitz schnabel silber langgestreckt длинный тонкий игловидный",
+    "author": "Philippe Bourjon (Original), Bildausschnitt siehe Commons",
+    "license": "by-sa/3.0",
+    "file": "Cropped_version_of_Tylosurus_crocodilus_crocodilus_R%C3%A9union.jpg"
+  },
+  {
+    "id": "floete",
+    "group": "Fische",
+    "name": "Blaupunkt-Flötenfisch",
+    "russian": "Гладкая свистулька",
+    "latin": "Fistularia commersonii",
+    "habitat": "Das lange Röhrenmaul und der dünne Faden in der Mitte der Schwanzflosse sind besonders auffällig. Die blauen Punkte sind aus der Nähe zu erkennen.",
+    "behavior": "Er schwebt langsam über dem Riff. Manchmal schwimmt er dicht neben anderen Fischen, um sich unbemerkt an Beute heranzuschieben.",
+    "tags": "lang dünn nadelförmig nadelfisch nadelartig langgestreckt flotenfisch trompete grün silber длинный тонкий игловидный рыба флейта",
+    "author": "Diego Delso, delso.photo",
+    "license": "by-sa/4.0",
+    "file": "Pez_corneta_pintada_%28Fistularia_commersonii%29%2C_Anilao%2C_Filipinas%2C_2023-08-23%2C_DD_177.jpg"
+  },
+  {
+    "id": "seenadel",
+    "group": "Fische",
+    "name": "Gelbgebänderte Seenadel",
+    "russian": "Желтополосая морская игла",
+    "latin": "Corythoichthys flavofasciatus",
+    "habitat": "Klein und bleistiftdünn, mit feinen Querbändern und einer kurzen röhrenförmigen Schnauze. Suche dicht über Sand und Korallenschutt.",
+    "behavior": "Sie bewegt sich mit kaum sichtbaren Flossenschlägen über dem Boden und saugt winzige Krebstiere ein. Oft sind zwei Tiere gemeinsam unterwegs.",
+    "tags": "lang dünn nadelförmig nadelfisch nadelartig langgestreckt gestreift длинная тонкая игловидная",
+    "author": "J. Hutsch",
+    "license": "by-sa/3.0",
+    "file": "Al-Qusair_13_April_2008_-_042.jpg"
+  },
+  {
+    "id": "flach",
+    "group": "Fische",
+    "name": "Flacher Hornhecht",
+    "russian": "Плоский сарган",
+    "latin": "Ablennes hians",
+    "habitat": "Ein sehr schmaler, seitlich abgeflachter Fisch mit schnabelartigen Kiefern. An den silbrigen Flanken zeigen sich oft dunkle Querbalken.",
+    "behavior": "Er jagt kleine Fische knapp unter der Wasseroberfläche. Häufig schwimmen mehrere Tiere parallel zueinander.",
+    "tags": "lang dünn nadelförmig nadelfisch nadelartig langgestreckt silber blau spitz schnabel длинный тонкий игловидный",
+    "author": "Kimon Berlin",
+    "license": "by-sa/2.0",
+    "file": "Ablennes_hians_-_Bari_Reef.jpg"
   }
 ];

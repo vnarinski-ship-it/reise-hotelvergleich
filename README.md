@@ -7,7 +7,7 @@ Eine responsive, deutschsprachige Web-App für den persönlichen Vergleich von P
 ## Funktionen
 
 - 8 vorausgefüllte Hotels in Makadi Bay, Sahl Hasheesh und Hurghada
-- Menü → Unterwasserwelt mit 17 Arten aus dem Roten Meer, deutschen und russischen Namen, Fotos, Merkmalsuche und Verhaltenshinweisen. Die Fotos sind nach vollständiger Installation des Offline-Caches ohne Netz verfügbar. Quellen und Lizenzen stehen im jeweiligen Steckbrief.
+- Menü → Unterwasserwelt mit 23 Arten aus dem Roten Meer, deutschen und russischen Namen, Fotos, Merkmalsuche und Verhaltenshinweisen. Die Fotos sind nach vollständiger Installation des Offline-Caches ohne Netz verfügbar. Quellen und Lizenzen stehen im jeweiligen Steckbrief.
 - individuelle Gewichtung von 11 Hotelkriterien (0–5)
 - transparente Rangliste: gewichtete Hotelbewertung (90 %) + Preiswert (10 %)
 - Filter für Reisezeitraum (von/bis), Flugzeiten, Gesamtpreis und Veranstalter

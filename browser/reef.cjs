@@ -25,10 +25,24 @@ const root = resolve(__dirname, '..');
     await page.click('#menuButton');
     await page.click('#openReef');
     const cards = page.locator('.reef-card');
-    assert.equal(await cards.count(),17);
+    assert.equal(await cards.count(),23);
     await page.evaluate(() => Promise.all([...document.querySelectorAll('.reef-card img')].map(i => i.decode())));
     assert(await page.locator('#reef').evaluate(el => el.scrollWidth <= el.clientWidth));
     await page.click('#reefFilters button:text-is("Fische")');
+    for (const query of ['Suez-Füsilier', 'Rotmeer-Fusilier', 'Caesio suevica']) {
+      await page.fill('#reefSearch',query);
+      assert.match(await cards.innerText(), /Suez-Füsilier/);
+    }
+    for (const query of ['Blau-Gold-Füsilier', 'Caesio caerulaurea']) {
+      await page.fill('#reefSearch',query);
+      assert.match(await cards.innerText(), /Blau-Gold-Füsilier/);
+    }
+    await page.fill('#reefSearch','Füsiliere');
+    assert.equal(await cards.count(),2);
+    for (const query of ['langen nadelformige', 'lang und nadelförmig', 'lange dünne Fische']) {
+      await page.fill('#reefSearch',query);
+      assert.equal(await cards.count(),4);
+    }
     for (const query of ['Gestreifte Makrele', 'gestreifte Makrelen', 'MAKRELE gestreift']) {
       await page.fill('#reefSearch',query);
       assert.equal(await cards.count(),3);
