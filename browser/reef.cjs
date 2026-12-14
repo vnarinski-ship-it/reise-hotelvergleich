@@ -25,9 +25,21 @@ const root = resolve(__dirname, '..');
     await page.click('#menuButton');
     await page.click('#openReef');
     const cards = page.locator('.reef-card');
-    assert.equal(await cards.count(),14);
+    assert.equal(await cards.count(),17);
     await page.evaluate(() => Promise.all([...document.querySelectorAll('.reef-card img')].map(i => i.decode())));
     assert(await page.locator('#reef').evaluate(el => el.scrollWidth <= el.clientWidth));
+    await page.click('#reefFilters button:text-is("Fische")');
+    for (const query of ['Gestreifte Makrele', 'gestreifte Makrelen', 'MAKRELE gestreift']) {
+      await page.fill('#reefSearch',query);
+      assert.equal(await cards.count(),3);
+    }
+    await page.fill('#reefSearch','полосатая макрель');
+    assert.match(await cards.first().innerText(), /Schmalstreifen/);
+    await page.fill('#reefSearch','Dugong');
+    assert.match(await page.innerText('#reefHelp'), /anderen Gruppen/);
+    await page.fill('#reefSearch','unbekannt');
+    assert.match(await page.getAttribute('#reefHelp a','href'), /search=unbekannt/);
+    await page.click('#reefClear');
     await page.fill('#reefSearch','МУРЕНА');
     assert.match(await cards.innerText(),/Riesenmuräne/);
     await page.fill('#reefSearch','blau gepunktet');

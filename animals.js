@@ -180,5 +180,44 @@ export const animals = [
     "author": "NASA",
     "license": "",
     "file": "Tursiops_truncatus_01-cropped.jpg"
+  },
+  {
+    "id": "spanier",
+    "group": "Fische",
+    "name": "Schmalstreifen-Makrele",
+    "russian": "Полосатая испанская макрель",
+    "latin": "Scomberomorus commerson",
+    "habitat": "Viele schmale, wellige Querstreifen auf silbernen Flanken. Der Körper ist lang und der Kopf spitz. An Außenriffen und im Freiwasser.",
+    "behavior": "Sie verfolgt kleine Schwarmfische mit schnellen Vorstößen. Häufig ist sie allein oder in kleinen Gruppen unterwegs.",
+    "tags": "gestreift Streifen Spanische Makrele Königsmakrele Tenggiri полосатая скумбрия макрель",
+    "author": "Rickard Zerpe",
+    "license": "by/2.0",
+    "file": "Narrow-barred_spanish_mackerel_(Scomberomorus_commerson).jpg"
+  },
+  {
+    "id": "indische",
+    "group": "Fische",
+    "name": "Indische Makrele",
+    "russian": "Индийская скумбрия",
+    "latin": "Rastrelliger kanagurta",
+    "habitat": "Feine dunkle Längsstreifen am Rücken, silbrige Seiten und ein großes Maul. Oft im flachen Küstenwasser zu sehen.",
+    "behavior": "Sie zieht in dichten Schwärmen am Riff entlang. Beim Fressen schwimmen viele Tiere mit weit geöffnetem Maul durch das Plankton.",
+    "tags": "gestreift Streifen Großmaulmakrele Großmaul-Makrele южноазиатская скумбрия полосатая макрель",
+    "author": "Kora27",
+    "license": "by-sa/4.0",
+    "file": "Rastrelliger_kanagurta_im_Roten_Meer_DSCF7073WI.jpg"
+  },
+  {
+    "id": "gold",
+    "group": "Fische",
+    "name": "Goldene Stachelmakrele",
+    "russian": "Золотистый каранкс",
+    "latin": "Gnathanodon speciosus",
+    "habitat": "Jungtiere sind goldgelb und schwarz gestreift. Die breiten Querbänder verblassen mit dem Alter. Oft über Sand am Riff.",
+    "behavior": "Jungfische schwimmen oft dicht neben größeren Tieren. Erwachsene suchen mit ihrem vorstülpbaren Maul im Sand nach kleinen Krebsen.",
+    "tags": "gelb Streifen Bänder goldene Stachelmakrele Goldtrevally золотая ставрида полосатая",
+    "author": "Zoofoto!",
+    "license": "by-sa/3.0",
+    "file": "20081218_100609_Haus_des_Meeres.jpg"
   }
 ];

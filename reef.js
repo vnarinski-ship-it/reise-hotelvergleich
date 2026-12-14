@@ -1,4 +1,4 @@
-import { animals } from './animals.js';
+import { animals } from './animals.js?v=26';
 
 const guide = document.querySelector('#reef');
 const detail = document.querySelector('#species');
@@ -11,7 +11,12 @@ let group = all;
 
 function normalize(text) {
   return text.toLowerCase().replaceAll('ё', 'е').replaceAll('ß', 'ss')
-    .replaceAll('ä', 'ae').replaceAll('ö', 'oe').replaceAll('ü', 'ue').trim();
+    .replaceAll('ä', 'ae').replaceAll('ö', 'oe').replaceAll('ü', 'ue')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+    .replace(/\b(gestreift|gepunktet|gefleckt|blau|gelb|rot|gruen|schwarz|weiss|silbern|golden)e[nrms]?\b/g, '$1')
+    .replace(/makrelen\b/g, 'makrele')
+    .replace(/полосат(ая|ые|ый|ую)/g, 'полосат');
+
 }
 
 function showAnimal(animal) {
@@ -32,11 +37,31 @@ function render() {
   for (const button of filters.children) button.setAttribute('aria-pressed', button.textContent === group);
   const query = normalize(search.value);
   const words = query.split(/\s+/);
-  const matches = animals.filter(a => {
-    if (group !== all && group !== a.group) return false;
+  const candidates = animals.filter(a => {
     const description = normalize([a.name, a.russian, a.latin, a.habitat, a.behavior, a.tags].join(' '));
     return words.every(word => description.includes(word));
   });
+  const matches = candidates.filter(a => group === all || group === a.group);
+  const help = guide.querySelector('#reefHelp');
+  help.hidden = true;
+  if (!matches.length) {
+    help.hidden = false;
+    if (candidates.length) {
+      help.textContent = 'Treffer in anderen Gruppen. Wähle „Alle“, um sie zu sehen.';
+    } else {
+      help.textContent = 'Kein passender Steckbrief im Katalog. Probiere eine Farbe oder nur einen Teil des Namens. ';
+      const link = document.createElement('a');
+      const language = /[а-я]/.test(query) ? 'ru' : 'de';
+      link.href = 'https://' + language + '.wikipedia.org/w/index.php?search=' + encodeURIComponent(search.value.trim());
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Auf Wikipedia weitersuchen ↗';
+      help.append(link);
+    }
+  } else if (matches.length > 1 && query.includes('makrele')) {
+    help.hidden = false;
+    help.textContent = 'Vergleiche die Streifen auf den Fotos. Sie können quer oder längs verlaufen und unterschiedlich breit sein.';
+  }
   clear.hidden = !query && group === all;
   guide.querySelector('#reefCount').textContent = matches.length ? `${matches.length} von ${animals.length} Arten` : 'Keine Treffer';
   grid.replaceChildren(...matches.map(animal => {
