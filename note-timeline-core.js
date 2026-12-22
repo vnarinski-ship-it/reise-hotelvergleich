@@ -16,7 +16,7 @@ function tracker(source,collect){
  function stage(next,session,at=new Date().toISOString()){
   const patches=new Map();
   for(const row of collect(next)){
-   const before=baseline.get(row.key)||'';if(before===row.value)continue;
+   const before=baseline.get(row.key)||'';if(before===row.value && !(session?.fresh && session.key===row.key))continue;
    let edit=active.get(row.key);
    if(!edit||edit.session!==session){edit={session,base:session?.compose?'':before,id:crypto.randomUUID(),createdAt:null};active.set(row.key,edit);}
    let list=entries(row.record,row.field,before).filter(e=>e.id!==edit.id);

@@ -1,4 +1,4 @@
-import './note-timeline-core.js?v=1';
+import './note-timeline-core.js?v=2';
 import { hotels } from './data.js?v=6';
 import { openProofreading } from './proofreading.js?v=1';
 
@@ -14,7 +14,7 @@ dialog.className = 'dialog hotel-notes-dialog';
 dialog.setAttribute('aria-labelledby', 'hotelNotesHeading');
 dialog.innerHTML = `<div>
   <div class="dialog-head"><div><p class="eyebrow dark">MEINE HOTELNOTIZEN</p><h2 id="hotelNotesHeading"></h2></div><button type="button" class="icon-button" id="hotelNotesClose" aria-label="Notizen schließen">×</button></div>
-  <div id="hotelNoteTimeline"></div><button type="button" class="button ghost" id="hotelNoteNext">＋ Neue Ergänzung</button>
+  <div id="hotelNoteTimeline"></div><button type="button" class="button ghost" id="hotelNoteNext">＋ Weitere Notiz</button>
   <label class="hotel-note-field">Meine Notizen<textarea id="hotelNoteText" rows="9" placeholder="Was gefällt dir? Was möchtest du vor der Buchung prüfen?"></textarea></label>
   <button type="button" class="button primary" id="hotelNoteDictate">🎙 Auf Deutsch diktieren</button>
   <p class="hotel-note-help">Änderungen werden auf diesem Gerät gespeichert. Diktat benötigt einen unterstützten Browser und eine Mikrofonfreigabe. Je nach Sprachdienst wird Audio online verarbeitet.</p>
@@ -39,6 +39,9 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({'&':'&am
 function timelineHTML(note) {
   return timelineCore.entries(note,'text').map(entry=>`<article class="hotel-note-entry"><time ${entry.createdAt?`datetime="${escapeHTML(entry.createdAt)}"`:''}>${entry.createdAt?escapeHTML(new Date(entry.createdAt).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'medium'})):'Bisherige Notiz · Datum unbekannt'}${entry.kind==='revision'?' · Neue Fassung':''}</time><p>${escapeHTML(entry.text)}</p></article>`).join('');
 }
+export function addNoteButton(hotel) {
+  return `<button type="button" class="hotel-add-note" data-add-note="${escapeHTML(hotel.id)}" aria-label="Notiz hinzufügen für ${escapeHTML(hotel.name)}">＋ Notiz hinzufügen</button>`;
+}
 export function hotelNotesBlock(id) {
   let note={text:''};try{note=readNotes()[id]||note;}catch{}
   const content=timelineHTML(note);
@@ -56,14 +59,16 @@ function updateButtons() {
 }
 function save(previousText) {
   if (!current) return false;
+  // Closing a blank draft must leave the previous note untouched.
+  if (current.session.fresh && !field.value.trim()) return true;
   try {
     const notes = readNotes();
     const stored=localStorage.getItem(HOTEL_NOTES_KEY);
     if(!timelineTracker||stored!==lastTimelineStored){timelineTracker=timelineCore.tracker(notes,collectNotes);lastTimelineStored=stored;}
-    if ((notes[current.id]?.text || '') !== field.value || (previousText !== undefined && notes[current.id]?.previousText !== previousText)) {
+    if (current.session.fresh || (notes[current.id]?.text || '') !== field.value || (previousText !== undefined && notes[current.id]?.previousText !== previousText)) {
       notes[current.id] = { ...notes[current.id], ...(previousText === undefined ? {} : {previousText}), text: field.value, updatedAt: new Date().toISOString() };
       const staged=timelineTracker.stage(notes,current.session);
-      try{const raw=JSON.stringify(notes);localStorage.setItem(HOTEL_NOTES_KEY,raw);lastTimelineStored=raw;staged.commit();}catch(error){staged.rollback();throw error;}
+      try{const raw=JSON.stringify(notes);localStorage.setItem(HOTEL_NOTES_KEY,raw);lastTimelineStored=raw;staged.commit();current.session.fresh=false;}catch(error){staged.rollback();throw error;}
     }
     status('Notiz auf diesem Gerät gespeichert.');
     updateButtons();
@@ -95,7 +100,7 @@ function finish() {
   cancelSpeech();
   if (save()) dialog.close();
 }
-export function openHotelNotes(id) {
+export function openHotelNotes(id, add = false) {
   const hotel = hotels.find(hotel => hotel.id === id);
   if (!hotel) return;
   if (dialog.open) { finish(); if (dialog.open) return; }
@@ -109,6 +114,7 @@ export function openHotelNotes(id) {
   el('hotelNoteTimeline').innerHTML=timelineHTML((()=>{try{return readNotes()[id]||{text:''}}catch{return {text:''}}})());
   speechUI(); renderHistory();
   dialog.showModal();
+  if (add) startAddition();
 }
 function startSpeech() {
   if (recording || !save()) return;
@@ -208,7 +214,18 @@ el('hotelNoteCorrect').onclick = () => {
   });
 };
 field.addEventListener('input', () => { el('hotelNoteAlternatives').replaceChildren(); save(); });
-el('hotelNoteNext').onclick=()=>{if(recording||!save())return;current.session={id:crypto.randomUUID(),compose:true};field.value='';field.focus();status('Neue Ergänzung schreiben. Frühere Einträge bleiben sichtbar.');};
+function startAddition() {
+  current.session = { id: crypto.randomUUID(), compose: true, fresh: true, key: current.id };
+  field.value = '';
+  el('hotelNoteAlternatives').replaceChildren();
+  el('hotelNotePreview').textContent = '';
+  field.focus();
+  field.scrollIntoView({block: 'nearest'});
+  status('Neue Notiz schreiben. Frühere Einträge bleiben sichtbar.');
+}
+el('hotelNoteNext').onclick = () => {
+  if (!recording && save()) startAddition();
+};
 el('hotelNoteDictate').onclick = startSpeech;
 el('hotelNoteStop').onclick = () => { if (recording) try { recording.recognition.stop(); } catch { cancelSpeech(); } };
 el('hotelNoteCancel').onclick = () => cancelSpeech();
@@ -223,6 +240,9 @@ dialog.addEventListener('cancel', event => { event.preventDefault(); finish(); }
 dialog.addEventListener('close', () => { if (!dialog.open) { cancelSpeech(); current = null; } });
 window.addEventListener('pagehide', () => { if (dialog.open) { cancelSpeech(); save(); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden && recording?.started) cancelSpeech(); });
-document.addEventListener('click', event => { const button = event.target.closest('[data-hotel-note]'); if (button) openHotelNotes(button.dataset.hotelNote); });
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-hotel-note], [data-add-note]');
+  if (button) openHotelNotes(button.dataset.addNote || button.dataset.hotelNote, button.hasAttribute('data-add-note'));
+});
 
 window.addEventListener('storage', event => { if (event.key === HOTEL_NOTES_KEY) updateButtons(); });
