@@ -52,3 +52,18 @@ body:has(#reef[open]) { overflow: hidden }
   .reef-card img { aspect-ratio: 1.2 }
   #reefFilters button { padding: 10px; font-size: 13px }
 }
+.reef-options, .reef-facts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.reef-options select {min-width:0;font-size:16px;padding:10px 5px}
+.reef-facts span {color:var(--green);background:#edf5f2;border-radius:12px;padding:10px 14px;font-size:14px}
+.reef-facts b {display:block;font-size:18px}
+.risk-0 {--tone:#146047;--fill:#e5f5ed}
+.risk-1 {--tone:#784b00;--fill:#fff1c4}
+.risk-2 {--tone:#992d25;--fill:#ffe8e4}
+.reef-card {display:flex;flex-direction:column;align-items:start}
+.reef-card img {flex:none;background:#eaf1ef}
+.reef-card .reef-label, .reef-safety {color:var(--tone);background:var(--fill)}
+.reef-card .reef-label {border-radius:12px;font:600 12px system-ui;padding:3px 9px;margin-top:10px}
+.reef-safety {padding:12px 14px;border-radius:10px}
+.reef-safety strong {display:block}
+#reefTop:not([hidden]) {position:sticky;display:block;bottom:12px;margin:10px auto 0;background:var(--green);color:white;border:1px solid white;border-radius:28px;padding:12px 20px;cursor:pointer;font:600 15px system-ui;box-shadow:var(--shadow)}
+@media(max-width:370px){.reef-options{grid-template-columns:1fr}}

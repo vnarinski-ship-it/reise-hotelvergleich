@@ -9,7 +9,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=5">
   <link rel="stylesheet" href="cards.css?v=1">
-  <link rel="stylesheet" href="reef.css">
+  <link rel="stylesheet" href="reef.css?v=29">
   <title>ReiseKompass – Hotelvergleich</title>
   <link rel="stylesheet" href="hotel-notes.css?v=4">
 </head>
@@ -78,14 +78,35 @@
         <div><p class="eyebrow dark">Rotes Meer</p><h2 id="reefTitle">Unterwasserwelt</h2></div>
         <button class="icon-button" type="button" data-close-dialog aria-label="Schließen" autofocus>×</button>
       </div>
-      <input id="reefSearch" type="search" aria-label="Name, Merkmal oder Lebensraum" placeholder="Name, Farbe, Muster … z. B. gelb oder мурена">
+      <input id="reefSearch" type="search" aria-label="Name, Merkmal oder Lebensraum" placeholder="Name, Farbe, Form …">
       <div id="reefFilters" aria-label="Tiergruppe" role="group"></div>
+      <div class="reef-options">
+        <select id="reefLook" aria-label="Farbe, Form oder Muster">
+          <option value="">Alle Merkmale</option>
+          <optgroup label="Muster und Form">
+            <option value="streifen">Gestreift</option><option value="punkte">Gepunktet</option>
+            <option value="flecken">Gefleckt</option><option value="flach">Flach</option>
+            <option value="schmal">Lang und schmal</option><option value="rund">Rund</option>
+          </optgroup>
+          <optgroup label="Farbe">
+            <option>Gelb</option><option>Blau</option><option>Rot</option><option>Orange</option>
+            <option>Grün</option><option>Schwarz</option><option>Weiß</option><option>Silber</option>
+          </optgroup>
+        </select>
+        <select id="reefRisk" aria-label="Sicherheit">
+          <option value="">Alle Hinweise</option>
+          <option value="0">🟢 Beobachten</option>
+          <option value="1">🟡 Vorsicht</option>
+          <option value="2">🔴 Gefahr</option>
+        </select>
+      </div>
       <div class="reef-status">
         <span id="reefCount" role="status"></span>
         <button id="reefClear" hidden>Filter löschen</button>
       </div>
       <p id="reefHelp" class="hint" hidden></p>
       <div id="reefGrid"></div>
+      <button type="button" id="reefTop" hidden>↑ Zur Suche</button>
     </div>
   </dialog>
   <dialog id="species" class="dialog" aria-labelledby="speciesTitle">
@@ -94,7 +115,7 @@
       <article></article>
     </div>
   </dialog>
-  <script type="module" src="reef.js?v=27"></script>
+  <script type="module" src="reef.js?v=29"></script>
   <dialog id="diveCentersDialog" class="dialog dive-dialog">
     <div>
       <div class="dialog-head"><div><p class="eyebrow dark">Makadi Bay</p><h2>🤿 Tauchbasen</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Schließen">×</button></div>
